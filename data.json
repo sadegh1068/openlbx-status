@@ -1,6 +1,6 @@
 {
  "updated": "2026-11-29",
- "branch": "m1",
+ "branch": "main",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
   "compilers": "MSVC 14.44 and clang-cl 21",
