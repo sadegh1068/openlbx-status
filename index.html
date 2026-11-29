@@ -98,7 +98,7 @@ button{white-space:nowrap}
 <div class="foot" id="foot"></div>
 <script>
 const INLINE = {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "branch": "m1",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
@@ -1329,17 +1329,50 @@ const INLINE = {
      "note": "L3: Taylor-Green peak pass, channel SRT pass; twin jet needs a regularised collision"
     },
     {
-     "id": "REG-1",
-     "title": "Regularised collision",
-     "status": "running",
+     "id": "RGL-1",
+     "title": "Regularised collision, host side",
+     "status": "done",
      "deps": [
       "SGW-3"
      ]
+    },
+    {
+     "id": "RGL-2",
+     "title": "Regularised collision, device side",
+     "status": "done",
+     "deps": [
+      "RGL-1"
+     ]
+    },
+    {
+     "id": "RGL-3",
+     "title": "Regularised collision, physics checks",
+     "status": "done",
+     "deps": [
+      "RGL-2"
+     ],
+     "note": "Merged 314a41f. HRR stabilises the WALE twin jet to 400 h/U; channel accuracy not met; f32 storage only (16-bit storage freezes, finding 14-F11)."
     }
    ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-197",
+   "text": "REG L3 case 2 rerun in f32 (data `build\\dev\\test-output\\reg_l3_channel_f32_2026-11-29\\`): HRR sigma 0.9 + WALE transitions and stays stable (the f16s laminar state was 14-F11), but fails the accura..."
+  },
+  {
+   "id": "D-195",
+   "text": "Channel diagnosis (data `build\\dev\\test-output\\reg_channel_diag_2026-11-29\\`): the L3 channel failure (D-194) is a storage defect, not hyperviscosity, seed or viscosity. With f16s storage RR and HR..."
+  },
+  {
+   "id": "D-194",
+   "text": "REG L3 cases 2 and 3 (HRR sigma 0.9 + WALE C_w 0.5; data `build\\dev\\test-output\\reg_l3_channel_2026-11-29\\`, `reg_l3_tgv_2026-11-29\\`; GPU shared with another user's job, speeds not a measure). Cha..."
+  },
+  {
+   "id": "D-191",
+   "text": "RGL-1/RGL-2 review (Opus, high): implementation correct (prefactors, a3 recursion, D2Q9 norm, Guo with -F/2, lattice tau in the FD term, lag and order, WALE refactor text-identical). Rulings: (1) `..."
+  },
   {
    "id": "D-185",
    "text": "WALE L3 case 2, channel Re_tau 180 (566 x 92 x 189, H = 45, f16s, C_w 0.5, tau 0.5041, 494100 steps per row, local GPU idle; data `build\\dev\\test-output\\wale_l3_channel_2026-11-28\\`, plot viewed):..."
@@ -1355,22 +1388,6 @@ const INLINE = {
   {
    "id": "D-180",
    "text": "WALE review (Opus) of SGW-1 + SGW-2 (`1d1b57a`): ready for SGW-3, no code blocker; operator, wall stencil, rate (tau = tau0 + 3 nu_t on the even rate under TRT), lag and state correct; host twin an..."
-  },
-  {
-   "id": "D-179",
-   "text": "WALE tests committed on `wp/wale` (`7b38276`): `tests/l0/sgw_1/`, `tests/l1/sgw_2/`, `tests/l1/sgw_3/`, `test_wale_keys.py`, four plot scripts, `wale_ref.hpp` declarations, targets `olbx_sgw_1_l0`,..."
-  },
-  {
-   "id": "D-166",
-   "text": "Package PERF-X2 merged: `integration` = `next` = `main` = `8a9fc5f` (step A `18b4b3a`, step B `571aa3d`, follow-ups `8a9fc5f`; spec corrections C-73, C-74). The stop of D-157 and D-160 holds for al..."
-  },
-  {
-   "id": "D-155",
-   "text": "Wiring step M6-6c after the merge with ray shading and after its review (verdict: accept after minor fixes, no major finding); check 14b on head `ad76a41`. (a) The optics keys reach the shading: `d..."
-  },
-  {
-   "id": "D-154",
-   "text": "Check 14a passed on integration head `7e6ef65` (M6-2, M6-3, M6-5, M6-4a, M6-6b merged): no failed test case. (a) Solver regression on the CPU runtime: 15 executables pass with the same counts on `d..."
   }
  ],
  "findings": [
