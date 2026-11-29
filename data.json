@@ -1253,6 +1253,14 @@
       "RGL-2"
      ],
      "note": "Merged 314a41f. HRR stabilises the WALE twin jet to 400 h/U; channel accuracy not met; f32 storage only (16-bit storage freezes, finding 14-F11)."
+    },
+    {
+     "id": "SR-1",
+     "title": "Stochastic rounding for 16-bit storage",
+     "status": "pending",
+     "deps": [
+      "RGL-3"
+     ]
     }
    ]
   }
