@@ -98,7 +98,7 @@ button{white-space:nowrap}
 <div class="foot" id="foot"></div>
 <script>
 const INLINE = {
- "updated": "2026-11-29",
+ "updated": "2026-12-03",
  "branch": "main",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
@@ -1356,7 +1356,7 @@ const INLINE = {
     {
      "id": "SR-1",
      "title": "Stochastic rounding for 16-bit storage",
-     "status": "pending",
+     "status": "partial",
      "deps": [
       "RGL-3"
      ]
@@ -1365,6 +1365,10 @@ const INLINE = {
   }
  ],
  "decisions": [
+  {
+   "id": "D-202",
+   "text": "SR-1 design: stochastic rounding is opt-in through the storage values `f16s_sr` / `f16c_sr` (MEM-13a); applied once in the generated population store accessor, covering every population writer; RR/..."
+  },
   {
    "id": "D-197",
    "text": "REG L3 case 2 rerun in f32 (data `build\\dev\\test-output\\reg_l3_channel_f32_2026-11-29\\`): HRR sigma 0.9 + WALE transitions and stays stable (the f16s laminar state was 14-F11), but fails the accura..."
@@ -1392,10 +1396,6 @@ const INLINE = {
   {
    "id": "D-183",
    "text": "WALE L3 case 3, twin jet (D-176 set-up, only the subgrid model changed to WALE C_w 0.5; data `build\\dev\\test-output\\wale_l3_twinjet_2026-11-28\\`): both rows DIVERGE (h = 10 f32 health failure at st..."
-  },
-  {
-   "id": "D-180",
-   "text": "WALE review (Opus) of SGW-1 + SGW-2 (`1d1b57a`): ready for SGW-3, no code blocker; operator, wall stencil, rate (tau = tau0 + 3 nu_t on the even rate under TRT), lag and state correct; host twin an..."
   }
  ],
  "findings": [
