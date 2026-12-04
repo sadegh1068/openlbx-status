@@ -1305,7 +1305,7 @@
     {
      "id": "M7-3",
      "title": "M7 L3 cases: acoustic pulse, cylinder with outflow, channel with WALE, high-Re cumulant",
-     "status": "running",
+     "status": "done",
      "deps": [
       "M7-1",
       "M7-2"
@@ -1352,7 +1352,7 @@
     {
      "id": "M9-2",
      "title": "Phase-field L3: Laplace law, rising bubble",
-     "status": "running",
+     "status": "done",
      "deps": [
       "M9-1"
      ]
@@ -1361,6 +1361,14 @@
   }
  ],
  "decisions": [
+  {
+   "id": "D-218",
+   "text": "M9-2 merged (L3 of M9, `full`-marked): static drops within 2.3 % of the discrete-profile sigma (D2Q9 and D3Q19) up to rho* 1000, layered Poiseuille L2 below 0.0083 up to rho* 1000; planar Taylor bu..."
+  },
+  {
+   "id": "D-217",
+   "text": "M7-3 merged (L3 of M7, `full`-marked tests): Schaefer-Turek cylinder with regularised inlet/outlet and BFL cylinder at Ma 0.065: 2D-1 c_D +0.52 % (D 40) / +0.68 % (D 20), slightly above the Table 3..."
+  },
   {
    "id": "D-216",
    "text": "M7-1 merged: `boundary.wet_face` (regularised velocity and pressure faces after [La] with the eq. 28 correction, on-node free slip), `boundary.sponge` (Xu-Sagaut type II, one global target and stre..."
@@ -1384,14 +1392,6 @@
   {
    "id": "D-202",
    "text": "SR-1 design: stochastic rounding is opt-in through the storage values `f16s_sr` / `f16c_sr` (MEM-13a); applied once in the generated population store accessor, covering every population writer; RR/..."
-  },
-  {
-   "id": "D-197",
-   "text": "REG L3 case 2 rerun in f32 (data `build\\dev\\test-output\\reg_l3_channel_f32_2026-11-29\\`): HRR sigma 0.9 + WALE transitions and stays stable (the f16s laminar state was 14-F11), but fails the accura..."
-  },
-  {
-   "id": "D-195",
-   "text": "Channel diagnosis (data `build\\dev\\test-output\\reg_channel_diag_2026-11-29\\`): the L3 channel failure (D-194) is a storage defect, not hyperviscosity, seed or viscosity. With f16s storage RR and HR..."
   }
  ],
  "findings": [
