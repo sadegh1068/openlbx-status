@@ -1257,10 +1257,11 @@
     {
      "id": "SR-1",
      "title": "Stochastic rounding for 16-bit storage",
-     "status": "partial",
+     "status": "done",
      "deps": [
       "RGL-3"
-     ]
+     ],
+     "note": "Merged (D-202): opt-in storage f16s_sr / f16c_sr; frozen shear decay now within 0.1 % of f32; RR/HRR allowed in 16-bit with it. Full suites green 2026-12-04: ctest l0/l1 86/86, Python 615 passed, 5 skipped."
     }
    ]
   }
