@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "branch": "main",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
@@ -811,10 +811,11 @@
     {
      "id": "M2-0",
      "title": "32-bit bias remedy: device tests, decision, re-freeze (after the M3 gate, D-090)",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "M3-gate"
-     ]
+     ],
+     "note": "Merged (D-213): opt-in projected SRT/TRT with pinned mass term; momentum bias removed (drift 1e-12 per step), mass at production level; default unchanged."
     },
     {
      "id": "M2-7",
@@ -1264,9 +1265,110 @@
      "note": "Merged (D-202): opt-in storage f16s_sr / f16c_sr; frozen shear decay now within 0.1 % of f32; RR/HRR allowed in 16-bit with it. Full suites green 2026-12-04: ctest l0/l1 86/86, Python 615 passed, 5 skipped."
     }
    ]
+  },
+  {
+   "id": "M7",
+   "title": "M7: boundaries and operators",
+   "packages": [
+    {
+     "id": "M7-1T",
+     "title": "Boundary chapter 15 transcription: regularised velocity/pressure, free slip, sponge, interpolated bounce-back",
+     "status": "done",
+     "deps": [
+      "SR-1"
+     ]
+    },
+    {
+     "id": "M7-1",
+     "title": "Boundary modules of chapter 15",
+     "status": "running",
+     "deps": [
+      "M7-1T"
+     ]
+    },
+    {
+     "id": "M7-2T",
+     "title": "Cumulant chapter 16 transcription (D3Q27)",
+     "status": "done",
+     "deps": [
+      "SR-1"
+     ]
+    },
+    {
+     "id": "M7-2",
+     "title": "Cumulant collision on D3Q27",
+     "status": "running",
+     "deps": [
+      "M7-2T"
+     ]
+    },
+    {
+     "id": "M7-3",
+     "title": "M7 L3 cases: acoustic pulse, cylinder with outflow, channel with WALE, high-Re cumulant",
+     "status": "pending",
+     "deps": [
+      "M7-1",
+      "M7-2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "title": "M8: refinement gate",
+   "packages": [
+    {
+     "id": "M8-1",
+     "title": "Refinement gate cases: vortex through an interface, refined channel, mass-drift bound",
+     "status": "done",
+     "deps": [
+      "SR-1"
+     ],
+     "note": "Merged (D-207, D-211, D-212): gate tests pass; TRT and MRT rescaling in the coupler fixed (0.27 % -> 0.002 %, 0.28 % -> 0.0005 %)."
+    }
+   ]
+  },
+  {
+   "id": "M9",
+   "title": "M9: phase field",
+   "packages": [
+    {
+     "id": "M9-T",
+     "title": "Phase-field chapter 17 transcription (conservative Allen-Cahn)",
+     "status": "done",
+     "deps": [
+      "SR-1"
+     ]
+    },
+    {
+     "id": "M9-1",
+     "title": "Phase-field module: second population set, pressure-based hydrodynamics",
+     "status": "running",
+     "deps": [
+      "M9-T",
+      "M7-2"
+     ]
+    },
+    {
+     "id": "M9-2",
+     "title": "Phase-field L3: Laplace law, rising bubble",
+     "status": "pending",
+     "deps": [
+      "M9-1"
+     ]
+    }
+   ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-212",
+   "text": "M8-3 merged: finding M8-F2 fixed: for MRT the refinement coupler rescales each non-equilibrium moment by its own rate ratio (projector R = sum_j M_j^T a_j/N_j M_j built from each level's collision..."
+  },
+  {
+   "id": "D-209",
+   "text": "Chapter 15 (boundaries: `boundary.wet_face` regularised velocity/pressure faces after [La] and on-node free slip, `boundary.sponge` after [XS], `boundary.interpolated` linear BFL) accepted as draft..."
+  },
   {
    "id": "D-202",
    "text": "SR-1 design: stochastic rounding is opt-in through the storage values `f16s_sr` / `f16c_sr` (MEM-13a); applied once in the generated population store accessor, covering every population writer; RR/..."
@@ -1290,14 +1392,6 @@
   {
    "id": "D-185",
    "text": "WALE L3 case 2, channel Re_tau 180 (566 x 92 x 189, H = 45, f16s, C_w 0.5, tau 0.5041, 494100 steps per row, local GPU idle; data `build\\dev\\test-output\\wale_l3_channel_2026-11-28\\`, plot viewed):..."
-  },
-  {
-   "id": "D-184",
-   "text": "Diagnosis (Opus, read-only) of D-183: about 80 % expected numerics (13-Q2), about 10 % defect. The NOTES location (5, 23, 0) is only the lowest-x NaN in scan order; NaN fronts (one cell per step) p..."
-  },
-  {
-   "id": "D-183",
-   "text": "WALE L3 case 3, twin jet (D-176 set-up, only the subgrid model changed to WALE C_w 0.5; data `build\\dev\\test-output\\wale_l3_twinjet_2026-11-28\\`): both rows DIVERGE (h = 10 f32 health failure at st..."
   }
  ],
  "findings": [
