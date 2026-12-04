@@ -1380,7 +1380,7 @@ const INLINE = {
     {
      "id": "M7-1",
      "title": "Boundary modules of chapter 15",
-     "status": "running",
+     "status": "done",
      "deps": [
       "M7-1T"
      ]
@@ -1396,7 +1396,7 @@ const INLINE = {
     {
      "id": "M7-2",
      "title": "Cumulant collision on D3Q27",
-     "status": "running",
+     "status": "done",
      "deps": [
       "M7-2T"
      ]
@@ -1404,7 +1404,7 @@ const INLINE = {
     {
      "id": "M7-3",
      "title": "M7 L3 cases: acoustic pulse, cylinder with outflow, channel with WALE, high-Re cumulant",
-     "status": "pending",
+     "status": "running",
      "deps": [
       "M7-1",
       "M7-2"
@@ -1442,7 +1442,7 @@ const INLINE = {
     {
      "id": "M9-1",
      "title": "Phase-field module: second population set, pressure-based hydrodynamics",
-     "status": "running",
+     "status": "done",
      "deps": [
       "M9-T",
       "M7-2"
@@ -1451,7 +1451,7 @@ const INLINE = {
     {
      "id": "M9-2",
      "title": "Phase-field L3: Laplace law, rising bubble",
-     "status": "pending",
+     "status": "running",
      "deps": [
       "M9-1"
      ]
@@ -1460,6 +1460,18 @@ const INLINE = {
   }
  ],
  "decisions": [
+  {
+   "id": "D-216",
+   "text": "M7-1 merged: `boundary.wet_face` (regularised velocity and pressure faces after [La] with the eq. 28 correction, on-node free slip), `boundary.sponge` (Xu-Sagaut type II, one global target and stre..."
+  },
+  {
+   "id": "D-215",
+   "text": "M9-1 merged: phase-field module `phasefield.d2q9` / `phasefield.d3q19` (Python `PhaseField`), conservative Allen-Cahn after [Fa17]/[Mi18]: h set BGK with the rest population formed from the exact p..."
+  },
+  {
+   "id": "D-214",
+   "text": "M7-2 merged: `collision.cumulant` on D3Q27 (Python `lb.Cumulant(viscosity, bulk_rate=1)`, case kind CUMULANT), shifted-population line form of chapter 16 §6; device bit-identical to the host twin;..."
+  },
   {
    "id": "D-212",
    "text": "M8-3 merged: finding M8-F2 fixed: for MRT the refinement coupler rescales each non-equilibrium moment by its own rate ratio (projector R = sum_j M_j^T a_j/N_j M_j built from each level's collision..."
@@ -1479,18 +1491,6 @@ const INLINE = {
   {
    "id": "D-195",
    "text": "Channel diagnosis (data `build\\dev\\test-output\\reg_channel_diag_2026-11-29\\`): the L3 channel failure (D-194) is a storage defect, not hyperviscosity, seed or viscosity. With f16s storage RR and HR..."
-  },
-  {
-   "id": "D-194",
-   "text": "REG L3 cases 2 and 3 (HRR sigma 0.9 + WALE C_w 0.5; data `build\\dev\\test-output\\reg_l3_channel_2026-11-29\\`, `reg_l3_tgv_2026-11-29\\`; GPU shared with another user's job, speeds not a measure). Cha..."
-  },
-  {
-   "id": "D-191",
-   "text": "RGL-1/RGL-2 review (Opus, high): implementation correct (prefactors, a3 recursion, D2Q9 norm, Guo with -F/2, lattice tau in the FD term, lag and order, WALE refactor text-identical). Rulings: (1) `..."
-  },
-  {
-   "id": "D-185",
-   "text": "WALE L3 case 2, channel Re_tau 180 (566 x 92 x 189, H = 45, f16s, C_w 0.5, tau 0.5041, 494100 steps per row, local GPU idle; data `build\\dev\\test-output\\wale_l3_channel_2026-11-28\\`, plot viewed):..."
   }
  ],
  "findings": [
