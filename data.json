@@ -1356,11 +1356,23 @@
      "deps": [
       "M9-1"
      ]
+    },
+    {
+     "id": "M9-3",
+     "title": "Phase-field inlet and outflow (jet in crossflow)",
+     "status": "done",
+     "deps": [
+      "M9-1"
+     ]
     }
    ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-224",
+   "text": "M9-3 merged (D-223 (a)): phase-field `EquilibriumBoundary` faces and `equilibrium` shapes (both sets at equilibrium, h_eq(phi, u), g_eq(p* = 0, u); shapes stamped after faces so a nozzle sits in a..."
+  },
   {
    "id": "D-218",
    "text": "M9-2 merged (L3 of M9, `full`-marked): static drops within 2.3 % of the discrete-profile sigma (D2Q9 and D3Q19) up to rho* 1000, layered Poiseuille L2 below 0.0083 up to rho* 1000; planar Taylor bu..."
@@ -1388,10 +1400,6 @@
   {
    "id": "D-209",
    "text": "Chapter 15 (boundaries: `boundary.wet_face` regularised velocity/pressure faces after [La] and on-node free slip, `boundary.sponge` after [XS], `boundary.interpolated` linear BFL) accepted as draft..."
-  },
-  {
-   "id": "D-202",
-   "text": "SR-1 design: stochastic rounding is opt-in through the storage values `f16s_sr` / `f16c_sr` (MEM-13a); applied once in the generated population store accessor, covering every population writer; RR/..."
   }
  ],
  "findings": [
