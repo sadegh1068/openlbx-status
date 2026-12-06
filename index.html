@@ -1465,9 +1465,80 @@ const INLINE = {
      ]
     }
    ]
+  },
+  {
+   "id": "SPD",
+   "title": "Speed tests and optimisation (D-227)",
+   "packages": [
+    {
+     "id": "SPD-0",
+     "title": "feature throughput survey: 11 of 15 features at 0.86-0.99 of copy bandwidth",
+     "status": "done",
+     "deps": [
+      "M9-3"
+     ]
+    },
+    {
+     "id": "PERF-FS",
+     "title": "free surface: curvature in its own compacted pass, merged (+55 %)",
+     "status": "done",
+     "deps": [
+      "SPD-0"
+     ]
+    },
+    {
+     "id": "PERF-TR",
+     "title": "tracers: skip needless compaction, rejected (+3.8 %, below 5 %)",
+     "status": "done",
+     "deps": [
+      "SPD-0"
+     ]
+    },
+    {
+     "id": "PERF-OF",
+     "title": "open face x-normal: list launch, dropped (no gain); identity test kept",
+     "status": "done",
+     "deps": [
+      "SPD-0"
+     ]
+    },
+    {
+     "id": "PERF-BX",
+     "title": "block exchange: coalesced pack and unpack",
+     "status": "running",
+     "deps": [
+      "PERF-OF"
+     ]
+    },
+    {
+     "id": "SPD-C",
+     "title": "deferred campaign M1-14b / M2-7 on the final head",
+     "status": "pending",
+     "deps": [
+      "PERF-FS",
+      "PERF-BX"
+     ]
+    }
+   ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-230",
+   "text": "Results of the D-228 packages (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab/AB.md`). (a) PERF-FS accepted and merged: free-surface drop R = 120 in 256^..."
+  },
+  {
+   "id": "D-229",
+   "text": "Kill rules of D-228 (c) checked with 5 repetitions (`bench/reports/survey-2026-12-06/confirm/CONFIRM.md`). PERF-FS proceeds: sigma = 0 lowers P0 from 13.60 to 6.30 ms per step (7.31 ms; rule 3 ms)...."
+  },
+  {
+   "id": "D-228",
+   "text": "Survey result and targets (D-227 a, b; `bench/reports/survey-2026-12-06/`). (a) Metric: the program's own byte count (describe()) charges every pass to every cell and lists reads done only at few c..."
+  },
+  {
+   "id": "D-225",
+   "text": "D-223 (b) jet run (`results_pf_jicf_2026-12-05/`, untracked, NOTES.md): at the D-223 viscosities (L0) and nu x2 (L1) the nozzle start-up goes non-finite within 20 steps in 2D and 3D (phi -8e-3 at t..."
+  },
   {
    "id": "D-224",
    "text": "M9-3 merged (D-223 (a)): phase-field `EquilibriumBoundary` faces and `equilibrium` shapes (both sets at equilibrium, h_eq(phi, u), g_eq(p* = 0, u); shapes stamped after faces so a nozzle sits in a..."
@@ -1483,22 +1554,6 @@ const INLINE = {
   {
    "id": "D-216",
    "text": "M7-1 merged: `boundary.wet_face` (regularised velocity and pressure faces after [La] with the eq. 28 correction, on-node free slip), `boundary.sponge` (Xu-Sagaut type II, one global target and stre..."
-  },
-  {
-   "id": "D-215",
-   "text": "M9-1 merged: phase-field module `phasefield.d2q9` / `phasefield.d3q19` (Python `PhaseField`), conservative Allen-Cahn after [Fa17]/[Mi18]: h set BGK with the rest population formed from the exact p..."
-  },
-  {
-   "id": "D-214",
-   "text": "M7-2 merged: `collision.cumulant` on D3Q27 (Python `lb.Cumulant(viscosity, bulk_rate=1)`, case kind CUMULANT), shifted-population line form of chapter 16 §6; device bit-identical to the host twin;..."
-  },
-  {
-   "id": "D-212",
-   "text": "M8-3 merged: finding M8-F2 fixed: for MRT the refinement coupler rescales each non-equilibrium moment by its own rate ratio (projector R = sum_j M_j^T a_j/N_j M_j built from each level's collision..."
-  },
-  {
-   "id": "D-209",
-   "text": "Chapter 15 (boundaries: `boundary.wet_face` regularised velocity/pressure faces after [La] and on-node free slip, `boundary.sponge` after [XS], `boundary.interpolated` linear BFL) accepted as draft..."
   }
  ],
  "findings": [
