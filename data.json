@@ -1405,8 +1405,8 @@
     },
     {
      "id": "PERF-BX",
-     "title": "block exchange: coalesced pack and unpack",
-     "status": "running",
+     "title": "block exchange: read-first unpack, merged (+6.5 % on 2x2x2)",
+     "status": "done",
      "deps": [
       "PERF-OF"
      ]
@@ -1414,7 +1414,7 @@
     {
      "id": "SPD-C",
      "title": "deferred campaign M1-14b / M2-7 on the final head",
-     "status": "pending",
+     "status": "running",
      "deps": [
       "PERF-FS",
       "PERF-BX"
@@ -1424,6 +1424,10 @@
   }
  ],
  "decisions": [
+  {
+   "id": "D-231",
+   "text": "PERF-BX accepted and merged (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab_bx/AB_BX.md`; rules fixed before measuring: main case 2x2x2 must gain >= 5 %..."
+  },
   {
    "id": "D-230",
    "text": "Results of the D-228 packages (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab/AB.md`). (a) PERF-FS accepted and merged: free-surface drop R = 120 in 256^..."
@@ -1451,10 +1455,6 @@
   {
    "id": "D-217",
    "text": "M7-3 merged (L3 of M7, `full`-marked tests): Schaefer-Turek cylinder with regularised inlet/outlet and BFL cylinder at Ma 0.065: 2D-1 c_D +0.52 % (D 40) / +0.68 % (D 20), slightly above the Table 3..."
-  },
-  {
-   "id": "D-216",
-   "text": "M7-1 merged: `boundary.wet_face` (regularised velocity and pressure faces after [La] with the eq. 28 correction, on-node free slip), `boundary.sponge` (Xu-Sagaut type II, one global target and stre..."
   }
  ],
  "findings": [
