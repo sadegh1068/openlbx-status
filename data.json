@@ -1425,6 +1425,14 @@
      "title": "live window lb.Window and contour slices, merged",
      "status": "done",
      "deps": []
+    },
+    {
+     "id": "GFX-OVERLAY",
+     "title": "live window colour bar and on-screen key help, merged",
+     "status": "done",
+     "deps": [
+      "GFX-LIVE"
+     ]
     }
    ]
   }
