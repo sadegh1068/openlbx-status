@@ -1554,11 +1554,24 @@ const INLINE = {
      "title": "interpolated bounce-back with mesh refinement (+ CPU crash fix), merged",
      "status": "done",
      "deps": []
+    },
+    {
+     "id": "GFX-SMOOTH",
+     "title": "smooth curved bodies in images and window; demo uses interpolated bounce-back, merged",
+     "status": "done",
+     "deps": [
+      "GFX-Q",
+      "IBB-REF"
+     ]
     }
    ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-242",
+   "text": "GFX-SMOOTH merged (D-238; merge 1d69824, xfail drop 270806c). Curved stationary wall shapes (all but pure boxes) are drawn as a marching-cubes surface of their signed distance sampled at cell centr..."
+  },
   {
    "id": "D-234",
    "text": "GFX-LIVE merged (5fb8a52, merge 36a12a4). Blind reviews (correctness: opus high; minimality: sonnet medium) found nothing blocking; all findings fixed: lost view change while paused, window silentl..."
@@ -1586,10 +1599,6 @@ const INLINE = {
   {
    "id": "D-225",
    "text": "D-223 (b) jet run (`results_pf_jicf_2026-12-05/`, untracked, NOTES.md): at the D-223 viscosities (L0) and nu x2 (L1) the nozzle start-up goes non-finite within 20 steps in 2D and 3D (phi -8e-3 at t..."
-  },
-  {
-   "id": "D-224",
-   "text": "M9-3 merged (D-223 (a)): phase-field `EquilibriumBoundary` faces and `equilibrium` shapes (both sets at equilibrium, h_eq(phi, u), g_eq(p* = 0, u); shapes stamped after faces so a nozzle sits in a..."
   }
  ],
  "findings": [
