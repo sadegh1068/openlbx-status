@@ -1419,11 +1419,25 @@
       "PERF-FS",
       "PERF-BX"
      ]
+    },
+    {
+     "id": "GFX-LIVE",
+     "title": "live window lb.Window and contour slices, merged",
+     "status": "done",
+     "deps": []
     }
    ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-234",
+   "text": "GFX-LIVE merged (5fb8a52, merge 36a12a4). Blind reviews (correctness: opus high; minimality: sonnet medium) found nothing blocking; all findings fixed: lost view change while paused, window silentl..."
+  },
+  {
+   "id": "D-232",
+   "text": "First sitting of the deferred campaign (SPD-C, folder `bench/reports/M1-14-final`, 03:45 to 08:56) is not used for judgement: 1312 of 1659 timed calls were marked disturbed and most items are \"not..."
+  },
   {
    "id": "D-231",
    "text": "PERF-BX accepted and merged (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab_bx/AB_BX.md`; rules fixed before measuring: main case 2x2x2 must gain >= 5 %..."
@@ -1447,14 +1461,6 @@
   {
    "id": "D-224",
    "text": "M9-3 merged (D-223 (a)): phase-field `EquilibriumBoundary` faces and `equilibrium` shapes (both sets at equilibrium, h_eq(phi, u), g_eq(p* = 0, u); shapes stamped after faces so a nozzle sits in a..."
-  },
-  {
-   "id": "D-218",
-   "text": "M9-2 merged (L3 of M9, `full`-marked): static drops within 2.3 % of the discrete-profile sigma (D2Q9 and D3Q19) up to rho* 1000, layered Poiseuille L2 below 0.0083 up to rho* 1000; planar Taylor bu..."
-  },
-  {
-   "id": "D-217",
-   "text": "M7-3 merged (L3 of M7, `full`-marked tests): Schaefer-Turek cylinder with regularised inlet/outlet and BFL cylinder at Ma 0.065: 2D-1 c_D +0.52 % (D 40) / +0.68 % (D 20), slightly above the Table 3..."
   }
  ],
  "findings": [
