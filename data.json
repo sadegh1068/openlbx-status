@@ -1441,6 +1441,14 @@
      "deps": [
       "GFX-OVERLAY"
      ]
+    },
+    {
+     "id": "GFX-Q",
+     "title": "live Q-criterion isosurface (window and images), merged",
+     "status": "done",
+     "deps": [
+      "GFX-IDLE"
+     ]
     }
    ]
   }
