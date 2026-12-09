@@ -1475,8 +1475,8 @@
     },
     {
      "id": "PERF-NB",
-     "title": "neighbour indices computed at the point of use (nb_in_branch in production); timing pending",
-     "status": "running",
+     "title": "neighbour indices computed at the point of use (nb_in_branch in production)",
+     "status": "done",
      "deps": [
       "SPD-C"
      ]
@@ -1492,7 +1492,7 @@
     {
      "id": "PERF-MRT",
      "title": "MRT collision matrix folded into literals by default",
-     "status": "running",
+     "status": "done",
      "deps": [
       "SPD-C"
      ]
@@ -1500,7 +1500,7 @@
     {
      "id": "PERF-FWALL",
      "title": "wall-side force pass, all bodies in one pass",
-     "status": "running",
+     "status": "done",
      "deps": [
       "SPD-C"
      ]
@@ -1510,8 +1510,24 @@
  ],
  "decisions": [
   {
+   "id": "D-254",
+   "text": "PERF-NB merged (D-244, D-246; eced5a1, timing report 5c4ecd7, merge 473f97d). D-250 sitting: 17 cases, lowest pf_d3q19_f32 0.9938, pressure2 1.132. Both binaries stamped `+dirty`: traced to untrack..."
+  },
+  {
+   "id": "D-253",
+   "text": "PERF-FWALL merged (D-250; 1278063, timing report 7ee3613, merge 5dd525d; TRACE.csv conflict append-only, both sides kept). Module observe.force_wall and kernel fwall_f, added automatically for stat..."
+  },
+  {
+   "id": "D-252",
+   "text": "PERF-MRT merged (D-250; 9396f77, timing report 3ca2b96, merge 9e4666d). `mrt_q` is folded into literals by default; `params[\"mrt_q\"].fold = false` keeps the buffer form; `set_parameter` on a folded..."
+  },
+  {
    "id": "D-251",
    "text": "SPDC-FU merged (D-250; 6362d04, merge 5d8b8e8). (a) The bandwidth record's spread limit is 3.0 % (D-243 Q2) at both places it is applied (`olbx_bench bandwidth` disturbed flag, `summarize` refusal;..."
+  },
+  {
+   "id": "D-246",
+   "text": "PERF-NB review rulings before timing. Pins: the 8 frozen-hash pins (m51a, m5_1c, m40, GFX-10/DEV-9, m5_7, obc_1, obc_2) are re-pinned after a per-pin proof that each new text equals T(old text) byt..."
   },
   {
    "id": "D-242",
@@ -1524,22 +1540,6 @@
   {
    "id": "D-232",
    "text": "First sitting of the deferred campaign (SPD-C, folder `bench/reports/M1-14-final`, 03:45 to 08:56) is not used for judgement: 1312 of 1659 timed calls were marked disturbed and most items are \"not..."
-  },
-  {
-   "id": "D-231",
-   "text": "PERF-BX accepted and merged (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab_bx/AB_BX.md`; rules fixed before measuring: main case 2x2x2 must gain >= 5 %..."
-  },
-  {
-   "id": "D-230",
-   "text": "Results of the D-228 packages (A/B per D-227 (c), 5 interleaved pairs, quiet machine, `bench/reports/survey-2026-12-06/ab/AB.md`). (a) PERF-FS accepted and merged: free-surface drop R = 120 in 256^..."
-  },
-  {
-   "id": "D-229",
-   "text": "Kill rules of D-228 (c) checked with 5 repetitions (`bench/reports/survey-2026-12-06/confirm/CONFIRM.md`). PERF-FS proceeds: sigma = 0 lowers P0 from 13.60 to 6.30 ms per step (7.31 ms; rule 3 ms)...."
-  },
-  {
-   "id": "D-228",
-   "text": "Survey result and targets (D-227 a, b; `bench/reports/survey-2026-12-06/`). (a) Metric: the program's own byte count (describe()) charges every pass to every cell and lists reads done only at few c..."
   }
  ],
  "findings": [
