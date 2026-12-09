@@ -1480,11 +1480,39 @@
      "deps": [
       "SPD-C"
      ]
+    },
+    {
+     "id": "SPDC-FU",
+     "title": "harness bandwidth spread limit 3.0 %; f16s program text equals M0 (D-243 follow-ups)",
+     "status": "done",
+     "deps": [
+      "SPD-C"
+     ]
+    },
+    {
+     "id": "PERF-MRT",
+     "title": "MRT collision matrix folded into literals by default",
+     "status": "running",
+     "deps": [
+      "SPD-C"
+     ]
+    },
+    {
+     "id": "PERF-FWALL",
+     "title": "wall-side force pass, all bodies in one pass",
+     "status": "running",
+     "deps": [
+      "SPD-C"
+     ]
     }
    ]
   }
  ],
  "decisions": [
+  {
+   "id": "D-251",
+   "text": "SPDC-FU merged (D-250; 6362d04, merge 5d8b8e8). (a) The bandwidth record's spread limit is 3.0 % (D-243 Q2) at both places it is applied (`olbx_bench bandwidth` disturbed flag, `summarize` refusal;..."
+  },
   {
    "id": "D-242",
    "text": "GFX-SMOOTH merged (D-238; merge 1d69824, xfail drop 270806c). Curved stationary wall shapes (all but pure boxes) are drawn as a marching-cubes surface of their signed distance sampled at cell centr..."
@@ -1512,10 +1540,6 @@
   {
    "id": "D-228",
    "text": "Survey result and targets (D-227 a, b; `bench/reports/survey-2026-12-06/`). (a) Metric: the program's own byte count (describe()) charges every pass to every cell and lists reads done only at few c..."
-  },
-  {
-   "id": "D-225",
-   "text": "D-223 (b) jet run (`results_pf_jicf_2026-12-05/`, untracked, NOTES.md): at the D-223 viscosities (L0) and nu x2 (L1) the nozzle start-up goes non-finite within 20 steps in 2D and 3D (phi -8e-3 at t..."
   }
  ],
  "findings": [
