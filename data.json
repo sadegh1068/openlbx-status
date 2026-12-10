@@ -1590,10 +1590,8 @@
     {
      "id": "CLN-C-NPZ",
      "title": "generated test sample headers moved to .npz",
-     "status": "pending",
-     "deps": [
-      "CLN-B-TESTS"
-     ]
+     "status": "done",
+     "deps": []
     },
     {
      "id": "CLN-D",
