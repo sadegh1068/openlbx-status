@@ -1556,7 +1556,7 @@
     {
      "id": "CLN-B-RENDER",
      "title": "deduplication in src/render and src/backend, kernel text unchanged",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-A"
      ]
