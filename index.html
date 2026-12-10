@@ -1647,7 +1647,7 @@ const INLINE = {
     {
      "id": "CLN-B-MODEL",
      "title": "deduplication in src/model, kernel text unchanged",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-A"
      ]
@@ -1705,6 +1705,10 @@ const INLINE = {
  ],
  "decisions": [
   {
+   "id": "D-267",
+   "text": "CLN-B-MODEL merged (merge 8c33c02). Generator deduplication with emitted text unchanged: shared force/fwall setup, gen_pass head/scalar/open_bounded helpers (renamed to avoid gen_open overlap), one..."
+  },
+  {
    "id": "D-266",
    "text": "CLN-B-SIM merged (merge 0212818). src/sim host deduplication: exact-reduction helpers, a shared per-body force loop and forces() tail, check_reduce_wg, begin_run, coupler argument and launch helper..."
   },
@@ -1731,10 +1735,6 @@ const INLINE = {
   {
    "id": "D-253",
    "text": "PERF-FWALL merged (D-250; 1278063, timing report 7ee3613, merge 5dd525d; TRACE.csv conflict append-only, both sides kept). Module observe.force_wall and kernel fwall_f, added automatically for stat..."
-  },
-  {
-   "id": "D-252",
-   "text": "PERF-MRT merged (D-250; 9396f77, timing report 3ca2b96, merge 9e4666d). `mrt_q` is folded into literals by default; `params[\"mrt_q\"].fold = false` keeps the buffer form; `set_parameter` on a folded..."
   }
  ],
  "findings": [
