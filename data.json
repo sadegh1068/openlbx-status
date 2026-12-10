@@ -1514,7 +1514,7 @@
     {
      "id": "CLN-NET",
      "title": "program-text identity check: baseline set of program cache keys",
-     "status": "pending",
+     "status": "done",
      "deps": []
     },
     {
@@ -1534,7 +1534,7 @@
     {
      "id": "CLN-A2",
      "title": "refined-run manifest (IO-25) and one JSON escaper",
-     "status": "pending",
+     "status": "done",
      "deps": []
     },
     {
@@ -1608,6 +1608,10 @@
  ],
  "decisions": [
   {
+   "id": "D-260",
+   "text": "CLN-A2 merged (233de3f, merge 32f0708). (1) Refined runs wrote no `run_manifest.toml` (IO-25): `finalize_refined` and `run_refined` never called the writer, and no decision deferred it. They now wr..."
+  },
+  {
    "id": "D-258",
    "text": "CLN-A merged (d9efb31, merge e0e0757). Test CMake 1293 to 319 lines: one function `olbx_add_test` (default include `src`, GLOB or GLOB_RECURSE, ARGS, LABELS, WORKING_DIRECTORY) and `olbx_add_test_e..."
   },
@@ -1634,10 +1638,6 @@
   {
    "id": "D-242",
    "text": "GFX-SMOOTH merged (D-238; merge 1d69824, xfail drop 270806c). Curved stationary wall shapes (all but pure boxes) are drawn as a marching-cubes surface of their signed distance sampled at cell centr..."
-  },
-  {
-   "id": "D-234",
-   "text": "GFX-LIVE merged (5fb8a52, merge 36a12a4). Blind reviews (correctness: opus high; minimality: sonnet medium) found nothing blocking; all findings fixed: lost view change while paused, window silentl..."
   }
  ],
  "findings": [
