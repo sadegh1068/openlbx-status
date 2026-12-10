@@ -1681,7 +1681,7 @@ const INLINE = {
     {
      "id": "CLN-C-CLH",
      "title": "identical .clh files shared between modules (re-pin)",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-B-MODEL"
      ]
@@ -1704,6 +1704,10 @@ const INLINE = {
   }
  ],
  "decisions": [
+  {
+   "id": "D-269",
+   "text": "CLN-C-CLH merged (merge d768ca6). Byte-identical .clh fragments shared through ../ paths in module.toml: thermal d2q5 -> d3q7 (8 files), mrt d2q9 and d3q15 -> d3q19 (mrt_collide, mrt_collide_noforc..."
+  },
   {
    "id": "D-268",
    "text": "CLN-B-UTIL merged. One copy of each cross-area helper in src: olbx::env_value, olbx::utf8 and round_up in the new src/base/util.hpp (4 env readers, 6 UTF-8 path copies, 5 round_up copies); model::e..."
@@ -1731,10 +1735,6 @@ const INLINE = {
   {
    "id": "D-258",
    "text": "CLN-A merged (d9efb31, merge e0e0757). Test CMake 1293 to 319 lines: one function `olbx_add_test` (default include `src`, GLOB or GLOB_RECURSE, ARGS, LABELS, WORKING_DIRECTORY) and `olbx_add_test_e..."
-  },
-  {
-   "id": "D-254",
-   "text": "PERF-NB merged (D-244, D-246; eced5a1, timing report 5c4ecd7, merge 473f97d). D-250 sitting: 17 cases, lowest pf_d3q19_f32 0.9938, pressure2 1.132. Both binaries stamped `+dirty`: traced to untrack..."
   }
  ],
  "findings": [
