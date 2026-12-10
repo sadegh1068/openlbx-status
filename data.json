@@ -1572,7 +1572,7 @@
     {
      "id": "CLN-B-UTIL",
      "title": "shared base utilities across directories",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-B-SIM",
       "CLN-B-MODEL",
@@ -1606,6 +1606,10 @@
  ],
  "decisions": [
   {
+   "id": "D-268",
+   "text": "CLN-B-UTIL merged. One copy of each cross-area helper in src: olbx::env_value, olbx::utf8 and round_up in the new src/base/util.hpp (4 env readers, 6 UTF-8 path copies, 5 round_up copies); model::e..."
+  },
+  {
    "id": "D-267",
    "text": "CLN-B-MODEL merged (merge 8c33c02). Generator deduplication with emitted text unchanged: shared force/fwall setup, gen_pass head/scalar/open_bounded helpers (renamed to avoid gen_open overlap), one..."
   },
@@ -1632,10 +1636,6 @@
   {
    "id": "D-254",
    "text": "PERF-NB merged (D-244, D-246; eced5a1, timing report 5c4ecd7, merge 473f97d). D-250 sitting: 17 cases, lowest pf_d3q19_f32 0.9938, pressure2 1.132. Both binaries stamped `+dirty`: traced to untrack..."
-  },
-  {
-   "id": "D-253",
-   "text": "PERF-FWALL merged (D-250; 1278063, timing report 7ee3613, merge 5dd525d; TRACE.csv conflict append-only, both sides kept). Module observe.force_wall and kernel fwall_f, added automatically for stat..."
   }
  ],
  "findings": [
