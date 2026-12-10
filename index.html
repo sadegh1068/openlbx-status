@@ -1625,7 +1625,7 @@ const INLINE = {
     {
      "id": "CLN-A",
      "title": "test CMake helper, one doctest main, excluded targets built and labelled",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-NET"
      ]
@@ -1707,6 +1707,10 @@ const INLINE = {
  ],
  "decisions": [
   {
+   "id": "D-258",
+   "text": "CLN-A merged (d9efb31, merge e0e0757). Test CMake 1293 to 319 lines: one function `olbx_add_test` (default include `src`, GLOB or GLOB_RECURSE, ARGS, LABELS, WORKING_DIRECTORY) and `olbx_add_test_e..."
+  },
+  {
    "id": "D-254",
    "text": "PERF-NB merged (D-244, D-246; eced5a1, timing report 5c4ecd7, merge 473f97d). D-250 sitting: 17 cases, lowest pf_d3q19_f32 0.9938, pressure2 1.132. Both binaries stamped `+dirty`: traced to untrack..."
   },
@@ -1733,10 +1737,6 @@ const INLINE = {
   {
    "id": "D-234",
    "text": "GFX-LIVE merged (5fb8a52, merge 36a12a4). Blind reviews (correctness: opus high; minimality: sonnet medium) found nothing blocking; all findings fixed: lost view change while paused, window silentl..."
-  },
-  {
-   "id": "D-232",
-   "text": "First sitting of the deferred campaign (SPD-C, folder `bench/reports/M1-14-final`, 03:45 to 08:56) is not used for judgement: 1312 of 1659 timed calls were marked disturbed and most items are \"not..."
   }
  ],
  "findings": [
