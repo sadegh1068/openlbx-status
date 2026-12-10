@@ -1639,7 +1639,7 @@ const INLINE = {
     {
      "id": "CLN-B-SIM",
      "title": "deduplication in src/sim, kernel text unchanged",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-A"
      ]
@@ -1705,6 +1705,10 @@ const INLINE = {
  ],
  "decisions": [
   {
+   "id": "D-266",
+   "text": "CLN-B-SIM merged (merge 0212818). src/sim host deduplication: exact-reduction helpers, a shared per-body force loop and forces() tail, check_reduce_wg, begin_run, coupler argument and launch helper..."
+  },
+  {
    "id": "D-265",
    "text": "CLN-B-TESTS merged (merge 19a7c01). C++ test helpers: `tests/common/text_util.hpp` (split_lines/lines_of, count_of, trim, strip_comments, lower, ends_with, index_of, hex, fnv1a64, fresh_dir, find_k..."
   },
@@ -1731,10 +1735,6 @@ const INLINE = {
   {
    "id": "D-252",
    "text": "PERF-MRT merged (D-250; 9396f77, timing report 3ca2b96, merge 9e4666d). `mrt_q` is folded into literals by default; `params[\"mrt_q\"].fold = false` keeps the buffer form; `set_parameter` on a folded..."
-  },
-  {
-   "id": "D-251",
-   "text": "SPDC-FU merged (D-250; 6362d04, merge 5d8b8e8). (a) The bandwidth record's spread limit is 3.0 % (D-243 Q2) at both places it is applied (`olbx_bench bandwidth` disturbed flag, `summarize` refusal;..."
   }
  ],
  "findings": [
