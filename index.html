@@ -98,7 +98,7 @@ button{white-space:nowrap}
 <div class="foot" id="foot"></div>
 <script>
 const INLINE = {
- "updated": "2026-12-04",
+ "updated": "2026-12-10",
  "branch": "main",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
@@ -1602,6 +1602,104 @@ const INLINE = {
      "status": "done",
      "deps": [
       "SPD-C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CLN",
+   "title": "Cleanup campaign (D-256)",
+   "packages": [
+    {
+     "id": "CLN-NET",
+     "title": "program-text identity check: baseline set of program cache keys",
+     "status": "pending",
+     "deps": []
+    },
+    {
+     "id": "CLN-ARC",
+     "title": "one-off material moved to tag archive/2026-12; trace_check fixes",
+     "status": "done",
+     "deps": []
+    },
+    {
+     "id": "CLN-A",
+     "title": "test CMake helper, one doctest main, excluded targets built and labelled",
+     "status": "pending",
+     "deps": [
+      "CLN-NET"
+     ]
+    },
+    {
+     "id": "CLN-A2",
+     "title": "refined-run manifest (IO-25) and one JSON escaper",
+     "status": "pending",
+     "deps": []
+    },
+    {
+     "id": "CLN-B-SIM",
+     "title": "deduplication in src/sim, kernel text unchanged",
+     "status": "pending",
+     "deps": [
+      "CLN-A"
+     ]
+    },
+    {
+     "id": "CLN-B-MODEL",
+     "title": "deduplication in src/model, kernel text unchanged",
+     "status": "pending",
+     "deps": [
+      "CLN-A"
+     ]
+    },
+    {
+     "id": "CLN-B-RENDER",
+     "title": "deduplication in src/render and src/backend, kernel text unchanged",
+     "status": "pending",
+     "deps": [
+      "CLN-A"
+     ]
+    },
+    {
+     "id": "CLN-B-TESTS",
+     "title": "shared test helpers",
+     "status": "pending",
+     "deps": [
+      "CLN-A"
+     ]
+    },
+    {
+     "id": "CLN-B-UTIL",
+     "title": "shared base utilities across directories",
+     "status": "pending",
+     "deps": [
+      "CLN-B-SIM",
+      "CLN-B-MODEL",
+      "CLN-B-RENDER"
+     ]
+    },
+    {
+     "id": "CLN-C-CLH",
+     "title": "identical .clh files shared between modules (re-pin)",
+     "status": "pending",
+     "deps": [
+      "CLN-B-MODEL"
+     ]
+    },
+    {
+     "id": "CLN-C-NPZ",
+     "title": "generated test sample headers moved to .npz",
+     "status": "pending",
+     "deps": [
+      "CLN-B-TESTS"
+     ]
+    },
+    {
+     "id": "CLN-D",
+     "title": "measured speed fixes (output copy, frame readback, overlay, toml include)",
+     "status": "pending",
+     "deps": [
+      "CLN-B-UTIL"
      ]
     }
    ]
