@@ -1564,7 +1564,7 @@
     {
      "id": "CLN-B-TESTS",
      "title": "shared test helpers (C++; Python part merged as CLN-B-TESTS-PY, D-262)",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-A"
      ]
@@ -1606,6 +1606,10 @@
  ],
  "decisions": [
   {
+   "id": "D-265",
+   "text": "CLN-B-TESTS merged (merge 19a7c01). C++ test helpers: `tests/common/text_util.hpp` (split_lines/lines_of, count_of, trim, strip_comments, lower, ends_with, index_of, hex, fnv1a64, fresh_dir, find_k..."
+  },
+  {
    "id": "D-262",
    "text": "CLN-B-TESTS-PY merged (Python part of CLN-B-TESTS). Copies of `out_dir`, `plt_mod`, `write_csv`, `save`, `channel`, `box` and the `gfx` fixture in tests/py now come from `tests/py/pyhelpers.py` (`b..."
   },
@@ -1632,10 +1636,6 @@
   {
    "id": "D-251",
    "text": "SPDC-FU merged (D-250; 6362d04, merge 5d8b8e8). (a) The bandwidth record's spread limit is 3.0 % (D-243 Q2) at both places it is applied (`olbx_bench bandwidth` disturbed flag, `summarize` refusal;..."
-  },
-  {
-   "id": "D-246",
-   "text": "PERF-NB review rulings before timing. Pins: the 8 frozen-hash pins (m51a, m5_1c, m40, GFX-10/DEV-9, m5_7, obc_1, obc_2) are re-pinned after a per-pin proof that each new text equals T(old text) byt..."
   }
  ],
  "findings": [
