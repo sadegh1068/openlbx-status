@@ -1563,7 +1563,7 @@
     },
     {
      "id": "CLN-B-TESTS",
-     "title": "shared test helpers",
+     "title": "shared test helpers (C++; Python part merged as CLN-B-TESTS-PY, D-262)",
      "status": "pending",
      "deps": [
       "CLN-A"
@@ -1608,6 +1608,10 @@
  ],
  "decisions": [
   {
+   "id": "D-262",
+   "text": "CLN-B-TESTS-PY merged (Python part of CLN-B-TESTS). Copies of `out_dir`, `plt_mod`, `write_csv`, `save`, `channel`, `box` and the `gfx` fixture in tests/py now come from `tests/py/pyhelpers.py` (`b..."
+  },
+  {
    "id": "D-260",
    "text": "CLN-A2 merged (233de3f, merge 32f0708). (1) Refined runs wrote no `run_manifest.toml` (IO-25): `finalize_refined` and `run_refined` never called the writer, and no decision deferred it. They now wr..."
   },
@@ -1634,10 +1638,6 @@
   {
    "id": "D-246",
    "text": "PERF-NB review rulings before timing. Pins: the 8 frozen-hash pins (m51a, m5_1c, m40, GFX-10/DEV-9, m5_7, obc_1, obc_2) are re-pinned after a per-pin proof that each new text equals T(old text) byt..."
-  },
-  {
-   "id": "D-242",
-   "text": "GFX-SMOOTH merged (D-238; merge 1d69824, xfail drop 270806c). Curved stationary wall shapes (all but pure boxes) are drawn as a marching-cubes surface of their signed distance sampled at cell centr..."
   }
  ],
  "findings": [
