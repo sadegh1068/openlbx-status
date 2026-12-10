@@ -1616,7 +1616,7 @@
     {
      "id": "GEM-OBC",
      "title": "open boundary: inflow total pressure; edge and corner cells as per-face superposition (corner spike fix, D-270)",
-     "status": "pending",
+     "status": "done",
      "deps": []
     }
    ]
