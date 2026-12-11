@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "branch": "main",
  "tests": {
   "commit": "main at verification run 11 (07fa3c3, 2026-11-23)",
@@ -1618,6 +1618,14 @@
      "title": "open boundary: inflow total pressure; edge and corner cells as per-face superposition (corner spike fix, D-270)",
      "status": "done",
      "deps": []
+    },
+    {
+     "id": "IBB-PAR",
+     "title": "interpolated walls: q rows computed over host threads, parity scratch reused; output byte-identical (Case03 48^3 finalize 94.5 -> 5.6 s, D-273)",
+     "status": "done",
+     "deps": [
+      "IO4-MESH"
+     ]
     }
    ]
   }
