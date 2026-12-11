@@ -1596,7 +1596,7 @@
     {
      "id": "CLN-D",
      "title": "measured speed fixes (output copy, frame readback, overlay, toml include)",
-     "status": "pending",
+     "status": "done",
      "deps": [
       "CLN-B-UTIL"
      ]
